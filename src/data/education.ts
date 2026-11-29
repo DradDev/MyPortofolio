@@ -49,7 +49,7 @@ export const educationStories: EducationStory[] = [
 
     // MASUKKAN FOTO KAMPUS DI SINI.
     // Contoh: "/images/education/campus.webp"
-    image: "",
+    image: "/images/education/campus.webp",
 
     imageAlt: {
       en: "Diponegoro University campus",
@@ -86,7 +86,7 @@ export const educationStories: EducationStory[] = [
 
     // MASUKKAN FOTO WISUDA DI SINI.
     // Contoh: "/images/education/graduation.webp"
-    image: "",
+    image: "/images/education/graduation.webp",
 
     imageAlt: {
       en: "Graduation portrait",

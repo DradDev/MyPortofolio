@@ -70,7 +70,7 @@ export const experienceItems: ExperienceItem[] = [
 
     // MASUKKAN FOTO MAGANG PT MITRA DI SINI.
     // Contoh: "/images/experience/mitra-mandiri.webp"
-    image: "",
+    image: "/images/experience/mitra-mandiri.webp",
 
     imageAlt: {
       en: "PT Mitra Mandiri Informatika internship",
@@ -124,7 +124,7 @@ export const experienceItems: ExperienceItem[] = [
 
     // MASUKKAN FOTO MAGANG BPS DI SINI.
     // Contoh: "/images/experience/bps-garut.webp"
-    image: "",
+    image: "/images/experience/bps-garut.webp",
 
     imageAlt: {
       en: "BPS Garut internship documentation",
@@ -180,7 +180,7 @@ export const experienceItems: ExperienceItem[] = [
 
     // MASUKKAN FOTO KEGIATAN ASSISTX DI SINI.
     // Contoh: "/images/experience/assistx.webp"
-    image: "",
+    image: "/images/experience/assistx.webp",
 
     imageAlt: {
       en: "AssistX Enterprise internship documentation",
@@ -269,7 +269,7 @@ export const organizationalExperienceItems: EditorialExperienceItem[] = [
 
     // MASUKKAN FOTO HIMASKOM JUNIOR STAFF DI SINI
     // "/images/experience/himaskom-junior.webp"
-    image: "",
+    image: "/images/experience/himaskom-junior.webp",
 
     imageAlt: {
       en: "HIMASKOM Junior Staff documentation",
@@ -329,7 +329,7 @@ export const organizationalExperienceItems: EditorialExperienceItem[] = [
 
     // MASUKKAN FOTO HIMASKOM HEAD DI SINI
     // "/images/experience/himaskom-head.webp"
-    image: "",
+    image: "/images/experience/himaskom-head.webp",
 
     imageAlt: {
       en: "HIMASKOM Head of Division documentation",
@@ -385,7 +385,7 @@ export const organizationalExperienceItems: EditorialExperienceItem[] = [
 
     // MASUKKAN FOTO BEMFT DI SINI
     // "/images/experience/bemft.webp"
-    image: "",
+    image: "/images/experience/bemft.webp",
 
     imageAlt: {
       en: "BEMFT Media and Information documentation",
@@ -441,7 +441,7 @@ export const organizationalExperienceItems: EditorialExperienceItem[] = [
 
     // MASUKKAN FOTO KEMBO DI SINI
     // "/images/experience/kembo.webp"
-    image: "",
+    image: "/images/experience/kembo.webp",
 
     imageAlt: {
       en: "KEMBO Student Development documentation",
@@ -507,7 +507,7 @@ export const volunteerExperienceItems: EditorialExperienceItem[] = [
 
     // MASUKKAN FOTO THEBFF 2026 DI SINI
     // "/images/experience/thebff-2026.webp"
-    image: "",
+    image: "/images/experience/thebff-2026.webp",
 
     imageAlt: {
       en: "The Beauty and Fragrance 2026 volunteer documentation",
@@ -562,7 +562,7 @@ export const volunteerExperienceItems: EditorialExperienceItem[] = [
 
     // MASUKKAN FOTO THEBFF 2025 DI SINI
     // "/images/experience/thebff-2025.webp"
-    image: "",
+    image: "/images/experience/thebff-2025.webp",
 
     imageAlt: {
       en: "The Beauty and Fragrance 2025 volunteer documentation",
@@ -621,7 +621,7 @@ export const volunteerExperienceItems: EditorialExperienceItem[] = [
 
     // MASUKKAN FOTO SEMARANG X BEAUTY DI SINI
     // "/images/experience/semarang-x-beauty-2024.webp"
-    image: "",
+    image: "/images/experience/semarang-x-beauty-2024.webp",
 
     imageAlt: {
       en: "Semarang X Beauty 2024 volunteer documentation",

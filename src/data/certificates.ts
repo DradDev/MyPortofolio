@@ -37,6 +37,7 @@ export const certificates: Certificate[] = [
 
     // MASUKKAN FOTO SERTIFIKAT DI SINI
     // "/images/certificates/web-development-bootcamp.webp"
+    image: "/images/certificates/web-development-bootcamp.webp",
   },
 
   // ========================================
@@ -65,6 +66,7 @@ export const certificates: Certificate[] = [
 
     // MASUKKAN FOTO SERTIFIKAT DI SINI
     // "/images/certificates/ccnav7-introduction-to-networks.webp"
+    image: "/images/certificates/ccnav7-introduction-to-networks.webp",
   },
 
   // ========================================
@@ -93,6 +95,7 @@ export const certificates: Certificate[] = [
 
     // MASUKKAN FOTO SERTIFIKAT DI SINI
     // "/images/certificates/it-essentials.webp"
+    image: "/images/certificates/it-essentials.webp",
   },
 
   // ========================================
@@ -121,6 +124,7 @@ export const certificates: Certificate[] = [
 
     // MASUKKAN FOTO SERTIFIKAT DI SINI
     // "/images/certificates/database-design.webp"
+    image: "/images/certificates/database-design.webp",
   },
 
   // ========================================
@@ -149,6 +153,7 @@ export const certificates: Certificate[] = [
 
     // MASUKKAN FOTO SERTIFIKAT DI SINI
     // "/images/certificates/database-foundations.webp"
+    image: "/images/certificates/database-foundations.webp",
   },
 
   // ========================================
@@ -179,6 +184,7 @@ export const certificates: Certificate[] = [
 
     // MASUKKAN FOTO SERTIFIKAT DI SINI
     // "/images/certificates/introduction-to-iot.webp"
+    image: "/images/certificates/introduction-to-iot.webp",
   },
 
   // ========================================
@@ -209,6 +215,7 @@ export const certificates: Certificate[] = [
 
     // MASUKKAN FOTO SERTIFIKAT DI SINI
     // "/images/certificates/english-proficiency-test.webp"
+    image: "/images/certificates/english-proficiency-test.webp",
   },
 
 ];

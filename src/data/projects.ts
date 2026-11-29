@@ -41,7 +41,7 @@ export const projects: Project[] = [
 
     // MASUKKAN SCREENSHOT UTAMA LMSKU DI SINI
     // Contoh: "/images/projects/lmsku.webp"
-    image: undefined,
+    image: "/images/projects/lmsku.webp",
 
     // MASUKKAN SCREENSHOT TAMBAHAN LMSKU DI SINI
     gallery: [],
@@ -90,7 +90,7 @@ export const projects: Project[] = [
 
     // MASUKKAN SCREENSHOT TIKET KONSER DI SINI
     // Contoh: "/images/projects/tiket-konser.webp"
-    image: undefined,
+    image: "/images/projects/tiket-konser.webp",
 
     // MASUKKAN SCREENSHOT TAMBAHAN DI SINI
     gallery: [],
@@ -136,7 +136,7 @@ export const projects: Project[] = [
 
     // MASUKKAN SCREENSHOT TUGAS KP DI SINI
     // Contoh: "/images/projects/tugas-kp.webp"
-    image: undefined,
+    image: "/images/projects/tugas-kp.webp",
 
     // MASUKKAN SCREENSHOT TAMBAHAN DI SINI
     gallery: [],
@@ -182,7 +182,7 @@ export const projects: Project[] = [
 
     // MASUKKAN SCREENSHOT MOTOGP APP DI SINI
     // Contoh: "/images/projects/motogp-app.webp"
-    image: undefined,
+    image: "/images/projects/motogp-app.webp",
 
     // MASUKKAN SCREENSHOT TAMBAHAN DI SINI
     gallery: [],

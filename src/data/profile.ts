@@ -26,7 +26,7 @@ export const profile: Profile = {
   // location: "Indonesia",
 
   // Masukkan foto personal.
-  // profileImage: "/images/profile/profile.webp",
+    profileImage: "/images/profile/profile.webp",
 
   // Masukkan dokumen CV.
   // cvUrl: "/documents/cv.pdf",

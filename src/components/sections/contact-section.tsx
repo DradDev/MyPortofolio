@@ -468,10 +468,6 @@ export default function ContactSection() {
 
           <div>
 
-            <p className="text-xs font-semibold">
-              © {new Date().getFullYear()} Davin Raditya.
-            </p>
-
             <p
               className="
                 mt-2 text-[11px]

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Image from "next/image";
 import { ImageIcon } from "lucide-react";
 
@@ -17,7 +17,7 @@ import { useLanguage } from "@/providers/language-provider";
 // ==========================================
 // EDUCATION PHOTO
 //
-// Foto dapat ditambahkan nanti.
+// Large visual documentation.
 // ==========================================
 
 function EducationPhoto({
@@ -26,58 +26,114 @@ function EducationPhoto({
   story: EducationStory;
 }) {
   const { language } = useLanguage();
+
   const [failed, setFailed] = useState(false);
 
   const hasImage =
     story.image.trim() !== "" && !failed;
 
+  const isGraduation =
+    story.id === "graduation";
+
   return (
     <div
-      className="
-        relative aspect-[5/4] w-full
-        shrink-0 overflow-hidden
-        border border-border bg-surface
-      "
+      className={`
+        group relative w-full
+        overflow-hidden
+        border border-border
+        bg-surface
+
+        ${
+          isGraduation
+            ? "aspect-[4/3]"
+            : "aspect-[16/10]"
+        }
+
+        md:aspect-auto
+        md:h-[300px]
+
+        lg:h-[clamp(160px,40dvh,360px)]
+      `}
     >
       {hasImage ? (
         <Image
           src={story.image}
           alt={story.imageAlt[language]}
           fill
-          sizes="(max-width: 768px) 90vw, 40vw"
-          className="object-cover"
+          sizes={
+            isGraduation
+              ? "(max-width: 767px) 90vw, 40vw"
+              : "(max-width: 767px) 90vw, 60vw"
+          }
+          className={`
+            object-cover
+            transition-transform
+            duration-700
+            ease-out
+
+            motion-safe:group-hover:scale-[1.035]
+            motion-reduce:transition-none
+
+            ${
+              isGraduation
+                ? "object-[center_35%]"
+                : "object-center"
+            }
+          `}
           onError={() => setFailed(true)}
         />
       ) : (
         <div
           className="
-            absolute inset-0 flex flex-col
-            items-center justify-center gap-4
-            text-secondary
+            absolute inset-0
+            flex flex-col
+            items-center justify-center
+            gap-4 text-secondary
           "
         >
           <ImageIcon
-            size={36}
+            size={40}
             strokeWidth={1}
             aria-hidden="true"
           />
 
           <span
             className="
-              px-4 text-center font-mono
-              text-[10px] tracking-widest uppercase
+              px-4 text-center
+              font-mono text-[10px]
+              uppercase tracking-widest
             "
           >
             {story.imagePlaceholder[language]}
           </span>
         </div>
       )}
+
+      {/* PHOTO INDEX */}
+
+      <div
+        aria-hidden="true"
+        className="
+          absolute bottom-0 left-0
+          border-r border-t border-border
+          bg-background
+          px-3 py-2
+          font-mono text-[10px]
+          tracking-widest
+          text-foreground
+        "
+      >
+        / {story.index}
+      </div>
+
     </div>
   );
 }
 
 // ==========================================
 // EDUCATION DETAILS
+//
+// Information below each photograph.
 // ==========================================
 
 function EducationDetails({
@@ -89,142 +145,282 @@ function EducationDetails({
 
   return (
     <div className="min-w-0">
-      <p
+
+      {/* ==================================
+          INDEX AND PERIOD
+          ================================== */}
+
+      <div
         className="
-          mb-4 font-mono text-xs
-          tracking-widest text-secondary
+          flex items-center
+          justify-between gap-4
+          border-b border-border
+          pb-3
         "
       >
-        {story.index} / {story.period}
-      </p>
+        <span
+          className="
+            font-mono text-[10px]
+            uppercase tracking-widest
+            text-secondary
+          "
+        >
+          {story.index} /{" "}
+          {story.title[language]}
+        </span>
+
+        <span
+          className="
+            shrink-0
+            font-mono text-[10px]
+            tracking-wide
+            text-secondary
+            sm:text-xs
+          "
+        >
+          {story.period}
+        </span>
+      </div>
+
+      {/* ==================================
+          CHAPTER TITLE
+          ================================== */}
 
       <h3
         className="
-          text-2xl font-bold
-          leading-tight tracking-tight
+          mt-4 text-2xl
+          font-bold
+          leading-tight
+          tracking-tight
           sm:text-3xl
+          lg:text-[clamp(1.5rem,2.2vw,2rem)]
         "
       >
         {story.title[language]}
-        <span className="text-secondary">.</span>
+
+        <span className="text-secondary">
+          .
+        </span>
       </h3>
 
-      <p className="mt-4 text-sm font-medium sm:text-base">
-        {story.qualification[language]}
-      </p>
-
-      <p className="mt-2 text-sm text-secondary">
-        {story.institution}
-      </p>
+      {/* ==================================
+          QUALIFICATION
+          ================================== */}
 
       <p
         className="
-          mt-5 text-sm leading-relaxed
-          text-secondary sm:text-base
+          mt-2
+          text-sm font-semibold
+          leading-relaxed
+          sm:text-base
+        "
+      >
+        {story.qualification[language]}
+      </p>
+
+      {/* INSTITUTION */}
+
+      <p
+        className="
+          mt-1 text-sm
+          text-secondary
+        "
+      >
+        {story.institution}
+      </p>
+
+      {/* ==================================
+          DESCRIPTION
+          ================================== */}
+
+      <p
+        className="
+          mt-3 max-w-xl
+          text-xs leading-relaxed
+          text-secondary
+          sm:text-sm
         "
       >
         {story.description[language]}
       </p>
+
     </div>
+  );
+}
+
+// ==========================================
+// EDUCATION STORY
+//
+// Photo-first editorial composition.
+// ==========================================
+
+function EducationStoryItem({
+  story,
+}: {
+  story: EducationStory;
+}) {
+  return (
+    <article
+      className="
+        flex min-w-0
+        flex-col
+        gap-4
+        sm:gap-5
+      "
+    >
+
+      {/* DOCUMENTATION */}
+
+      <EducationPhoto story={story} />
+
+      {/* INFORMATION */}
+
+      <EducationDetails story={story} />
+
+    </article>
   );
 }
 
 // ==========================================
 // EDUCATION PANEL
 //
-// Panel kedua dalam Unified About Section.
-// Tidak memiliki scroll controller sendiri.
+// Second panel within the unified
+// horizontal About Section.
+//
+// No independent scroll controller.
 // ==========================================
 
 export default function Education() {
   const { language } = useLanguage();
 
+  const headingId = useId();
+
+  const content = {
+    label:
+      language === "id"
+        ? "02 / PENDIDIKAN"
+        : "02 / EDUCATION",
+
+    title:
+      language === "id"
+        ? "Pendidikan"
+        : "Education",
+
+    description:
+      language === "id"
+        ? "Perjalanan akademik dan pencapaian pendidikan."
+        : "An overview of my academic journey and achievements.",
+  };
+
   return (
-    <div
-      id="education"
-      aria-labelledby="education-title"
+    <section
+      aria-labelledby={headingId}
       className="w-full"
     >
-      <Container className="py-8 lg:py-0">
+      <Container
+        className="
+          py-10
+          lg:py-3
+        "
+      >
 
-        {/* ======================================
-            PANEL HEADER
-            ====================================== */}
+        {/* ==================================
+            EDUCATION HEADER
+            ================================== */}
 
         <div
           className="
-            mb-10 grid gap-4
-            sm:grid-cols-2 sm:items-end
-            lg:mb-12
+            mb-6
+            grid gap-3
+
+            md:grid-cols-2
+            md:items-end
+
+            lg:mb-7
           "
         >
+
+          {/* TITLE */}
+
           <div>
+
             <p
               className="
-                mb-4 font-mono text-xs
-                tracking-widest text-secondary
-                uppercase
+                mb-2
+                font-mono text-[10px]
+                uppercase tracking-widest
+                text-secondary
+                sm:text-xs
               "
             >
-              02 / {language === "id"
-                ? "PENDIDIKAN"
-                : "EDUCATION"}
+              {content.label}
             </p>
 
             <h2
-              id="education-title"
+              id={headingId}
               className="
-                text-4xl font-bold
-                tracking-tighter sm:text-5xl
+                text-4xl
+                font-bold
+                leading-tight
+                tracking-tighter
+
+                sm:text-5xl
               "
             >
-              {language === "id"
-                ? "Pendidikan"
-                : "Education"}
-              <span className="text-secondary">.</span>
+              {content.title}
+
+              <span className="text-secondary">
+                .
+              </span>
             </h2>
+
           </div>
 
-          <p className="max-w-sm text-sm leading-relaxed text-secondary">
-            {language === "id"
-              ? "Perjalanan akademik dan pencapaian pendidikan."
-              : "An overview of my academic journey and achievements."}
+          {/* INTRODUCTION */}
+
+          <p
+            className="
+              max-w-xs
+              text-sm
+              leading-relaxed
+              text-secondary
+
+              md:justify-self-end
+              md:text-right
+            "
+          >
+            {content.description}
           </p>
+
         </div>
 
-        {/* ======================================
-            EDUCATION CONTENT
-            ====================================== */}
+        {/* ==================================
+            ASYMMETRIC EDUCATION GRID
+
+            LEFT  : Academic Journey
+            RIGHT : Graduation
+            ================================== */}
 
         <div
           className="
-            grid gap-8
-            md:grid-cols-2
-            lg:gap-10
+            grid grid-cols-1
+            gap-10
+
+            md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]
+            md:gap-6
+
+            lg:gap-8
           "
         >
           {educationStories.map((story) => (
-            <article
+            <EducationStoryItem
               key={story.id}
-              className="
-                grid min-w-0 gap-5
-                sm:grid-cols-[0.85fr_1.15fr]
-                sm:items-center
-                sm:gap-6
-              "
-            >
-              {/* PHOTO */}
-
-              <EducationPhoto story={story} />
-
-              {/* DETAILS */}
-
-              <EducationDetails story={story} />
-            </article>
+              story={story}
+            />
           ))}
         </div>
 
       </Container>
-    </div>
+    </section>
   );
 }
