@@ -1,6 +1,8 @@
 
 "use client";
 
+import { useState } from "react";
+
 import {
   motion,
   useReducedMotion,
@@ -21,12 +23,14 @@ import {
   ClipboardList,
   Package,
   ShieldCheck,
+  Plus,
+  Minus,
   type LucideIcon,
 } from "lucide-react";
 
 import {
+  capabilities,
   technologySkills,
-  operationalSkills,
   type SkillIconName,
   type SkillItem,
 } from "@/data/skills";
@@ -35,8 +39,6 @@ import { useLanguage } from "@/providers/language-provider";
 
 // ==========================================
 // ICON MAPPING
-//
-// Logo resmi dapat ditambahkan kemudian.
 // ==========================================
 
 const skillIcons: Record<SkillIconName, LucideIcon> = {
@@ -71,7 +73,6 @@ function FloatingSkill({
 }) {
   const Icon = skillIcons[skill.icon];
 
-  // Natural floating variation.
   const floatDistance = 4 + (index % 3) * 1.5;
   const floatDuration = 3.8 + (index % 4) * 0.4;
   const floatDelay = (index % 6) * 0.12;
@@ -135,33 +136,6 @@ function FloatingSkill({
 }
 
 // ==========================================
-// OPERATIONAL SKILL ITEM
-// ==========================================
-
-function OperationalSkillItem({
-  skill,
-}: {
-  skill: (typeof operationalSkills)[number];
-}) {
-  const { language } = useLanguage();
-
-  return (
-    <span
-      className="
-        border border-border
-        px-3 py-2 text-xs
-        text-secondary
-        transition-colors duration-200
-        hover:border-foreground/40
-        hover:text-foreground
-      "
-    >
-      {skill.name[language]}
-    </span>
-  );
-}
-
-// ==========================================
 // MAIN SKILLS SECTION
 // ==========================================
 
@@ -170,6 +144,13 @@ export default function Skills() {
 
   const shouldReduceMotion = useReducedMotion();
   const reduceMotion = shouldReduceMotion ?? false;
+
+  // ========================================
+  // ACCORDION STATE
+  // ========================================
+
+  const [activeCapability, setActiveCapability] =
+    useState<string | null>(null);
 
   // ========================================
   // BILINGUAL CONTENT
@@ -181,25 +162,25 @@ export default function Skills() {
         ? "04 / KOMPETENSI"
         : "04 / SKILLS",
 
-    title:
+    capabilitiesTitle:
+      language === "id"
+        ? "Kapabilitas"
+        : "Capabilities",
+
+    capabilitiesDescription:
+      language === "id"
+        ? "Bidang kemampuan dan keahlian yang saya kembangkan melalui pengalaman profesional, proyek, dan kolaborasi."
+        : "Areas of expertise developed through professional experience, projects, and collaboration.",
+
+    technologiesTitle:
       language === "id"
         ? "Teknologi & Tools"
         : "Technologies & Tools",
 
-    description:
+    technologiesDescription:
       language === "id"
         ? "Teknologi dan tools yang digunakan dalam pengembangan solusi digital dan pekerjaan profesional."
         : "Technologies and tools used in building digital solutions and professional work.",
-
-    operational:
-      language === "id"
-        ? "PROFESSIONAL & OPERASIONAL"
-        : "PROFESSIONAL & OPERATIONAL",
-
-    operationalDescription:
-      language === "id"
-        ? "Kemampuan koordinasi, pengelolaan, dan pelaksanaan pekerjaan."
-        : "Coordination, management, and execution capabilities.",
   };
 
   return (
@@ -215,12 +196,11 @@ export default function Skills() {
           sm:py-20 lg:px-12 lg:py-24
         "
       >
-
         {/* ======================================
             SECTION HEADER
             ====================================== */}
 
-        <div className="mb-10">
+        <div className="mb-10 sm:mb-14">
 
           <p
             className="
@@ -240,7 +220,7 @@ export default function Skills() {
               sm:text-3xl lg:text-4xl
             "
           >
-            {labels.title}
+            {labels.capabilitiesTitle}
             <span className="text-secondary">.</span>
           </h2>
 
@@ -251,113 +231,227 @@ export default function Skills() {
               text-secondary sm:text-sm
             "
           >
-            {labels.description}
+            {labels.capabilitiesDescription}
           </p>
 
         </div>
 
         {/* ======================================
-            FLOATING TECHNOLOGY GRID
+            CAPABILITIES — EDITORIAL ACCORDION
             ====================================== */}
 
-        <div
+        <ol
           className="
+            overflow-hidden
             border-y border-border
-            py-6 sm:py-8
           "
         >
+          {capabilities.map((capability) => {
+            const isOpen =
+              activeCapability === capability.id;
 
-          <ul
-            className="
-              grid grid-cols-2
-              gap-x-3 gap-y-4
-              sm:grid-cols-3
-              lg:grid-cols-4
-              xl:grid-cols-6
-              sm:gap-x-5
-              sm:gap-y-7
-            "
-          >
-            {technologySkills.map((skill, index) => (
-              <FloatingSkill
-                key={skill.id}
-                skill={skill}
-                index={index}
-                reduceMotion={reduceMotion}
-              />
-            ))}
-          </ul>
+            return (
+              <motion.li
+                key={capability.id}
+                layout={!reduceMotion}
+                className="
+                  grid grid-cols-[2.5rem_minmax(0,1fr)]
+                  gap-x-3
+                  border-b border-border
+                  px-3
+                  last:border-b-0
+                  sm:grid-cols-[4rem_minmax(0,1fr)]
+                  sm:gap-x-5
+                  sm:px-5
+                "
+              >
 
-        </div>
+                {/* ACCORDION HEADER */}
+
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`capability-${capability.id}`}
+                  onClick={() =>
+                    setActiveCapability(
+                      isOpen ? null : capability.id
+                    )
+                  }
+                  className="
+                    col-span-2
+                    grid w-full
+                    grid-cols-[2.5rem_minmax(0,1fr)_1.5rem]
+                    items-center gap-x-3
+                    py-7 text-left
+                    sm:grid-cols-[4rem_minmax(0,1fr)_2rem]
+                    sm:gap-x-5
+                    sm:py-9
+                    lg:py-11
+                    group
+                  "
+                >
+
+                  {/* NUMBER */}
+
+                  <span
+                    className="
+                      text-sm font-medium
+                      tabular-nums
+                      text-secondary
+                      sm:text-base
+                    "
+                  >
+                    {capability.index}
+                  </span>
+
+                  {/* TITLE */}
+
+                  <span
+                    className="
+                      min-w-0
+                      text-2xl font-medium
+                      leading-tight tracking-tight
+                      transition-colors duration-200
+                      group-hover:text-secondary
+                      sm:text-3xl
+                      lg:text-4xl
+                      xl:text-5xl
+                    "
+                  >
+                    {capability.title[language]}
+                  </span>
+
+                  {/* TOGGLE ICON */}
+
+                  <span
+                    className="
+                      flex items-center
+                      justify-center
+                      text-secondary
+                      transition-transform
+                      duration-300
+                    "
+                    aria-hidden="true"
+                  >
+                    {isOpen ? (
+                      <Minus
+                        size={20}
+                        strokeWidth={1.5}
+                      />
+                    ) : (
+                      <Plus
+                        size={20}
+                        strokeWidth={1.5}
+                      />
+                    )}
+                  </span>
+
+                </button>
+
+                {/* ACCORDION CONTENT */}
+
+                <motion.div
+                  id={`capability-${capability.id}`}
+                  initial={false}
+                  animate={{
+                    height: isOpen ? "auto" : 0,
+                    opacity: isOpen ? 1 : 0,
+                  }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.3,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  aria-hidden={!isOpen}
+                  className="
+                    col-start-2
+                    min-w-0 overflow-hidden
+                  "
+                >
+                  <p
+                    className="
+                      max-w-4xl
+                      pb-7
+                      text-xs leading-6
+                      text-secondary
+                      sm:pb-9
+                      sm:text-sm
+                      sm:leading-7
+                    "
+                  >
+                    {capability.description[language]}
+                  </p>
+                </motion.div>
+
+              </motion.li>
+            );
+          })}
+        </ol>
 
         {/* ======================================
-            OPERATIONAL SKILLS
+            TECHNOLOGIES & TOOLS
+            FLOATING GRID — TEMPORARY
             ====================================== */}
 
-        <div className="mt-10">
+        <div className="mt-16 sm:mt-20">
 
-          <p
+          <div className="mb-8">
+
+            <h3
+              className="
+                text-xl font-semibold
+                tracking-tight
+                sm:text-2xl lg:text-3xl
+              "
+            >
+              {labels.technologiesTitle}
+              <span className="text-secondary">.</span>
+            </h3>
+
+            <p
+              className="
+                mt-3 max-w-lg
+                text-xs leading-6
+                text-secondary sm:text-sm
+              "
+            >
+              {labels.technologiesDescription}
+            </p>
+
+          </div>
+
+          {/* FLOATING GRID */}
+
+          <div
             className="
-              font-mono text-[10px]
-              tracking-widest text-secondary
-              uppercase sm:text-xs
+              border-y border-border
+              py-6 sm:py-8
             "
           >
-            {labels.operational}
-          </p>
 
-          <p
-            className="
-              mt-3 max-w-lg
-              text-xs leading-6
-              text-secondary sm:text-sm
-            "
-          >
-            {labels.operationalDescription}
-          </p>
+            <ul
+              className="
+                grid grid-cols-2
+                gap-x-3 gap-y-4
+                sm:grid-cols-3
+                lg:grid-cols-4
+                xl:grid-cols-6
+                sm:gap-x-5
+                sm:gap-y-7
+              "
+            >
+              {technologySkills.map((skill, index) => (
+                <FloatingSkill
+                  key={skill.id}
+                  skill={skill}
+                  index={index}
+                  reduceMotion={reduceMotion}
+                />
+              ))}
+            </ul>
 
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            {operationalSkills.map((skill) => (
-              <OperationalSkillItem
-                key={skill.id}
-                skill={skill}
-              />
-            ))}
           </div>
 
         </div>
-
-        {/* ======================================
-            BOTTOM INDICATOR
-            ====================================== */}
-
-        <div
-          className="
-            mt-14 flex items-center
-            justify-between border-t
-            border-border pt-5
-          "
-        >
-          <span
-            className="
-              font-mono text-[10px]
-              tracking-widest text-secondary
-              uppercase sm:text-xs
-            "
-          >
-            SKILLS & EXPERTISE
-          </span>
-
-          <span
-            className="
-              font-mono text-[10px]
-              text-secondary sm:text-xs
-            "
-          >
-            04
-          </span>
-        </div>
-
       </div>
     </section>
   );

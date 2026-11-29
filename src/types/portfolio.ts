@@ -145,35 +145,61 @@ export type Certificate = {
 };
 
 
-// ==========================================
-// 07. PROJECTS
-// ==========================================
 
+ // ==========================================
+ // 07. PROJECTS
+ // ==========================================
+
+// Jenis tautan eksternal yang didukung.
+export type ProjectLinkPlatform =
+  | "github"
+  | "demo"
+  | "figma"
+  | "documentation"
+  | "website"
+  | "other";
+
+// Struktur tautan project.
+export type ProjectLink = {
+  platform?: ProjectLinkPlatform;
+  label: string;
+  url: string;
+};
+
+// Struktur data setiap project.
 export type Project = {
   id: string;
 
-  // Nama proyek asli.
+  // Nama asli project.
   title: string;
 
-  // Deskripsi proyek dalam dua bahasa.
+  // Kategori project dalam dua bahasa.
+  category: LocalizedText;
+
+  // Tahun pengerjaan.
+  year?: string;
+
+  // Deskripsi project dalam dua bahasa.
   description: LocalizedText;
 
-  role?: string;
-  year?: string;
+  // Peran dan kontribusi dalam dua bahasa.
+  contribution?: LocalizedText;
 
   // Teknologi yang digunakan.
   technologies: string[];
 
-  // Gambar utama pada public/images/projects/.
+  // Screenshot utama.
+  // Masukkan gambar ke public/images/projects/.
   image?: string;
 
-  // Gambar tambahan jika proyek memiliki galeri.
+  // Screenshot tambahan jika tersedia.
   gallery?: string[];
 
-  // Link GitHub dan live demo.
-  githubUrl?: string;
-  demoUrl?: string;
+  // GitHub, Live Demo, Figma, dan tautan lainnya.
+  // Gunakan [] jika belum memiliki tautan.
+  links: ProjectLink[];
 
-  // Menentukan apakah proyek ditampilkan sebagai unggulan.
-  featured?: boolean;
+  // Pengaturan komposisi asimetris.
+  layout?: "standard" | "offset";
 };
+
