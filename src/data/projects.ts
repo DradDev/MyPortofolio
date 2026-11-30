@@ -198,4 +198,55 @@ export const projects: Project[] = [
     layout: "offset",
   },
 
+
+  
+// ========================================
+// 05. RECOMMENDATION SYSTEM
+// ========================================
+
+{
+  id: "recommendation-system",
+
+  title: "Recommendation System",
+
+  category: {
+    en: "Machine Learning",
+    id: "Pembelajaran Mesin",
+  },
+
+  description: {
+    en: "A machine learning project for personalized course and project recommendations in a learning management system. It compares Logistic Regression, Random Forest, and XGBoost through data preprocessing, model training, and performance evaluation.",
+
+    id: "Proyek machine learning untuk rekomendasi course dan project yang dipersonalisasi pada sistem manajemen pembelajaran. Proyek ini membandingkan Logistic Regression, Random Forest, dan XGBoost melalui prapemrosesan data, pelatihan model, dan evaluasi kinerja.",
+  },
+
+  technologies: [
+    "Python",
+    "Jupyter Notebook",
+    "Pandas",
+    "NumPy",
+    "Scikit-learn",
+    "XGBoost",
+    "Matplotlib",
+    "Seaborn",
+  ],
+
+  // MASUKKAN GAMBAR HASIL PERBANDINGAN MODEL
+  image: "/images/projects/recommendation-system.png",
+
+  // MASUKKAN GAMBAR TAMBAHAN JIKA TERSEDIA
+  gallery: [],
+
+  links: [
+    {
+      platform: "github",
+      label: "GitHub Repository",
+      url: "https://github.com/DradDev/RekomendationSystem",
+    },
+  ],
+
+  layout: "standard",
+},
+
+
 ];

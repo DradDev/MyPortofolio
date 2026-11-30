@@ -3,7 +3,10 @@
 
 import { useId, useState } from "react";
 import Image from "next/image";
-import { ImageIcon } from "lucide-react";
+import {
+ImageIcon,
+  ExternalLink,
+} from "lucide-react";
 
 import Container from "@/components/ui/container";
 
@@ -114,6 +117,7 @@ function EducationPhoto({
   );
 }
 
+
 // ==========================================
 // EDUCATION DETAILS
 //
@@ -132,14 +136,14 @@ function EducationDetails({
 
       {/* PERIOD */}
 
-<p
-  className="
-    font-mono text-xs
-    tracking-wide text-secondary
-  "
->
-  {story.period}
-</p>
+      <p
+        className="
+          font-mono text-xs
+          tracking-wide text-secondary
+        "
+      >
+        {story.period}
+      </p>
 
       {/* ==================================
           CHAPTER TITLE
@@ -203,9 +207,34 @@ function EducationDetails({
         {story.description[language]}
       </p>
 
+      {/* ==================================
+          UNDERGRADUATE THESIS LINK
+          ================================== */}
+
+      {story.id === "academic-journey" && (
+        <a
+          href="https://eprints2.undip.ac.id/id/eprint/59978/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="
+            mt-3 inline-flex items-center gap-2
+            text-sm font-medium text-secondary
+            transition-colors
+            hover:text-foreground
+            motion-reduce:transition-none
+          "
+        >
+          {language === "id"
+            ? "Lihat Skripsi"
+            : "View Undergraduate Thesis"} ↗
+        </a>
+      )}
+
     </div>
   );
 }
+
+
 
 // ==========================================
 // EDUCATION STORY
