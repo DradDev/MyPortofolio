@@ -109,13 +109,11 @@ export default function ProjectsSection() {
 
   return (
     <section
-      id="projects"
-      aria-labelledby="projects-title"
-      className="
-        scroll-mt-16
-        border-t border-border
-      "
-    >
+  id="projects"
+  aria-labelledby="projects-title"
+  className="scroll-mt-16"
+>
+  
       <Container
         className="
           py-20 sm:py-24

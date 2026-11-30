@@ -44,7 +44,8 @@ function ExperienceImage({
           className="
             object-cover
             transition-transform duration-700
-            hover:scale-[1.02]
+            motion-safe:hover:scale-[1.02]
+            motion-reduce:transition-none
           "
           onError={() => setFailed(true)}
         />
@@ -86,12 +87,8 @@ function ExperienceImage({
 
 export function ExperiencePanel({
   item,
-  position,
-  total,
 }: {
   item: ExperienceItem;
-  position: number;
-  total: number;
 }) {
   const { language } = useLanguage();
 
@@ -119,18 +116,9 @@ export function ExperiencePanel({
 
           <div className="min-w-0">
 
-            <p
-              className="
-                font-mono text-[10px]
-                tracking-widest text-secondary
-                sm:text-xs
-              "
-            >
-              03 / PROFESSIONAL EXPERIENCE
-              {" — "}
-              {String(position + 1).padStart(2, "0")}
-              / {String(total).padStart(2, "0")}
-            </p>
+           {language === "id"
+  ? "PENGALAMAN PROFESIONAL"
+  : "PROFESSIONAL EXPERIENCE"}
 
             {/* PERIOD */}
 
@@ -209,7 +197,7 @@ export function ExperiencePanel({
                   <span
                     key={technology}
                     className="
-                      border border-border
+                      rounded-sm bg-muted
                       px-2.5 py-1 text-[10px]
                       text-secondary
                     "

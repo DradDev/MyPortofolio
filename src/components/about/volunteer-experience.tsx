@@ -221,8 +221,8 @@ export default function VolunteerExperience({
 
   const sectionLabel =
     language === "id"
-      ? "05 / PENGALAMAN VOLUNTEER"
-      : "05 / VOLUNTEER EXPERIENCE";
+      ? "PENGALAMAN VOLUNTEER"
+      : "VOLUNTEER EXPERIENCE";
 
   return (
     <div className="w-full">
@@ -252,20 +252,6 @@ export default function VolunteerExperience({
             {sectionLabel}
           </p>
 
-          <span
-            className="
-              shrink-0 font-mono
-              text-[10px] tabular-nums
-              text-secondary
-              sm:text-xs
-            "
-          >
-            {String(panelIndex + 1).padStart(2, "0")}
-            {" / "}
-            {String(
-              VOLUNTEER_PANEL_COUNT
-            ).padStart(2, "0")}
-          </span>
 
         </div>
 

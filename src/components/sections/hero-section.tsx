@@ -2,9 +2,9 @@
 "use client";
 
 import {
-  ArrowDown,
   ArrowUpRight,
   Download,
+  MapPin,
 } from "lucide-react";
 
 import {
@@ -40,20 +40,20 @@ export default function HeroSection() {
   // ==========================================
 
   const labels = {
+    exploreWork:
+      language === "id"
+        ? "Jelajahi Proyek"
+        : "Explore My Work",
+
     contactMe:
       language === "id"
-        ? "Hubungi Saya"
-        : "Contact Me",
+        ? "Mulai Percakapan"
+        : "Start a Conversation",
 
-    scrollDown:
+    availability:
       language === "id"
-        ? "Gulir ke bawah"
-        : "Scroll down",
-
-    sectionNumber:
-      language === "id"
-        ? "01 / PERKENALAN"
-        : "01 / INTRODUCTION",
+        ? "Terbuka untuk kolaborasi"
+        : "Open to collaboration",
   };
 
   return (
@@ -101,51 +101,48 @@ export default function HeroSection() {
             className="min-w-0"
           >
 
-            {/* PORTFOLIO LABEL */}
-            <p
-              className="
-                mb-6 font-mono text-xs
-                tracking-widest text-secondary
-                uppercase
-              "
-            >
-              {dictionary.preview.title}
-            </p>
+            {/* ======================================
+                PERSONAL NAME
+                ====================================== */}
 
-            {/* PERSONAL NAME */}
             <h1
               id="hero-title"
               className="
-                text-5xl font-bold
-                leading-none tracking-tighter
-                wrap-break-word
-                sm:text-7xl lg:text-8xl
+                text-[clamp(3rem,7vw,5rem)]
+                font-bold leading-[1.05] tracking-tight
+                text-balance wrap-break-word
               "
             >
               {profile.name}
               <span className="text-secondary">.</span>
             </h1>
 
-            {/* PROFESSIONAL HEADLINE */}
+            {/* ======================================
+                PROFESSIONAL HEADLINE
+                ====================================== */}
+
             {headline.trim() && (
               <p
                 className="
-                  mt-6 text-xl font-medium
-                  leading-snug text-foreground
-                  sm:text-2xl
+                  mt-5 max-w-lg
+                  text-xl font-medium leading-snug
+                  sm:text-2xl lg:text-[26px]
                 "
               >
                 {headline}
               </p>
             )}
 
-            {/* PERSONAL INTRODUCTION */}
+            {/* ======================================
+                PERSONAL INTRODUCTION
+                ====================================== */}
+
             {introduction.trim() && (
               <p
                 className="
-                  mt-6 max-w-lg text-base
+                  mt-4 max-w-lg text-[15px]
                   leading-relaxed text-secondary
-                  sm:text-lg
+                  sm:text-base
                 "
               >
                 {introduction}
@@ -163,35 +160,37 @@ export default function HeroSection() {
               "
             >
 
-              {/* DOWNLOAD CV */}
-              {/* Masukkan link CV pada profile.ts. */}
+              {/* PROJECTS BUTTON */}
 
-              {profile.cvUrl?.trim() && (
-                <a
-                  href={profile.cvUrl}
-                  download
+              <a
+                href="#projects"
+                className="
+                  group inline-flex min-h-12
+                  items-center justify-center gap-2
+                  rounded-md bg-foreground
+                  px-5 py-3 text-sm font-semibold
+                  text-background
+                  transition-opacity duration-200
+                  hover:opacity-80
+                  motion-reduce:transition-none
+                "
+              >
+                {labels.exploreWork}
+
+                <ArrowUpRight
+                  size={17}
+                  strokeWidth={1.7}
+                  aria-hidden="true"
                   className="
-                    inline-flex min-h-12
-                    items-center justify-center gap-2
-                    rounded-md bg-foreground
-                    px-5 py-3 text-sm font-semibold
-                    text-background
-                    transition-opacity duration-200
-                    hover:opacity-80
-                    motion-reduce:transition-none
+                    motion-safe:transition-transform
+                    motion-safe:group-hover:-translate-y-0.5
+                    motion-safe:group-hover:translate-x-0.5
                   "
-                >
-                  <Download
-                    size={17}
-                    strokeWidth={1.7}
-                    aria-hidden="true"
-                  />
-
-                  {dictionary.common.downloadCV}
-                </a>
-              )}
+                />
+              </a>
 
               {/* CONTACT BUTTON */}
+
               <a
                 href="#contact"
                 className="
@@ -216,14 +215,81 @@ export default function HeroSection() {
             </div>
 
             {/* ======================================
+                LOCATION & AVAILABILITY
+                ====================================== */}
+
+            <div
+              className="
+                mt-6 flex flex-wrap items-center
+                gap-x-3 gap-y-2
+                text-xs text-secondary sm:text-sm
+              "
+            >
+              {profile.location?.trim() && (
+                <>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin
+                      size={15}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                    />
+
+                    {profile.location}
+                  </span>
+
+                  <span aria-hidden="true">·</span>
+                </>
+              )}
+
+              <span className="inline-flex items-center gap-2">
+                <span
+                  className="
+                    size-2 shrink-0 rounded-full
+                    bg-emerald-500
+                  "
+                  aria-hidden="true"
+                />
+
+                {labels.availability}
+              </span>
+            </div>
+
+            {/* ======================================
+                OPTIONAL DOWNLOAD CV
+                ====================================== */}
+
+            
+{profile.cvUrl?.trim() && (
+  <a
+    href={profile.cvUrl}
+    download="CV_Davin Raditya.pdf"
+    className="
+      mt-5 inline-flex items-center gap-2
+      text-sm font-medium text-secondary
+      transition-colors
+      hover:text-foreground
+      motion-reduce:transition-none
+    "
+  >
+    <Download
+      size={17}
+      strokeWidth={1.7}
+      aria-hidden="true"
+    />
+
+    {dictionary.common.downloadCV}
+  </a>
+)}
+
+
+            {/* ======================================
                 SOCIAL LINKS
 
-                Masukkan link GitHub, LinkedIn,
-                dan lainnya pada profile.ts.
+                Masukkan link melalui profile.ts.
                 ====================================== */}
 
             {hasSocialLinks && (
-              <div className="mt-8">
+              <div className="mt-5">
                 <SocialLinks />
               </div>
             )}
@@ -233,8 +299,8 @@ export default function HeroSection() {
           {/* ======================================
               PROFILE IMAGE
 
-              Masukkan foto personal melalui
-              properti profileImage pada profile.ts.
+              Foto personal diatur melalui
+              src/data/profile.ts.
               ====================================== */}
 
           <motion.div
@@ -258,59 +324,6 @@ export default function HeroSection() {
           </motion.div>
 
         </div>
-      </Container>
-
-      {/* ======================================
-          HERO BOTTOM INDICATOR
-          ====================================== */}
-
-      <Container>
-        <motion.div
-          initial={
-            shouldReduceMotion
-              ? false
-              : { opacity: 0 }
-          }
-          animate={{ opacity: 1 }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 0.4,
-            delay: shouldReduceMotion ? 0 : 0.2,
-          }}
-          className="
-            flex items-center justify-between
-            border-t border-border py-5
-          "
-        >
-          <span
-            className="
-              font-mono text-xs
-              tracking-wider text-secondary
-            "
-          >
-            {labels.sectionNumber}
-          </span>
-
-          <a
-            href="#about"
-            aria-label={labels.scrollDown}
-            title={labels.scrollDown}
-            className="
-              inline-flex size-10 items-center
-              justify-center rounded-full
-              border border-border
-              text-secondary
-              transition-colors duration-200
-              hover:bg-muted hover:text-foreground
-              motion-reduce:transition-none
-            "
-          >
-            <ArrowDown
-              size={18}
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-          </a>
-        </motion.div>
       </Container>
     </section>
   );

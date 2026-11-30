@@ -109,22 +109,6 @@ function EducationPhoto({
         </div>
       )}
 
-      {/* PHOTO INDEX */}
-
-      <div
-        aria-hidden="true"
-        className="
-          absolute bottom-0 left-0
-          border-r border-t border-border
-          bg-background
-          px-3 py-2
-          font-mono text-[10px]
-          tracking-widest
-          text-foreground
-        "
-      >
-        / {story.index}
-      </div>
 
     </div>
   );
@@ -146,41 +130,16 @@ function EducationDetails({
   return (
     <div className="min-w-0">
 
-      {/* ==================================
-          INDEX AND PERIOD
-          ================================== */}
+      {/* PERIOD */}
 
-      <div
-        className="
-          flex items-center
-          justify-between gap-4
-          border-b border-border
-          pb-3
-        "
-      >
-        <span
-          className="
-            font-mono text-[10px]
-            uppercase tracking-widest
-            text-secondary
-          "
-        >
-          {story.index} /{" "}
-          {story.title[language]}
-        </span>
-
-        <span
-          className="
-            shrink-0
-            font-mono text-[10px]
-            tracking-wide
-            text-secondary
-            sm:text-xs
-          "
-        >
-          {story.period}
-        </span>
-      </div>
+<p
+  className="
+    font-mono text-xs
+    tracking-wide text-secondary
+  "
+>
+  {story.period}
+</p>
 
       {/* ==================================
           CHAPTER TITLE
@@ -188,7 +147,7 @@ function EducationDetails({
 
       <h3
         className="
-          mt-4 text-2xl
+          mt-2 text-2xl
           font-bold
           leading-tight
           tracking-tight
@@ -296,10 +255,6 @@ export default function Education() {
   const headingId = useId();
 
   const content = {
-    label:
-      language === "id"
-        ? "02 / PENDIDIKAN"
-        : "02 / EDUCATION",
 
     title:
       language === "id"
@@ -344,17 +299,6 @@ export default function Education() {
 
           <div>
 
-            <p
-              className="
-                mb-2
-                font-mono text-[10px]
-                uppercase tracking-widest
-                text-secondary
-                sm:text-xs
-              "
-            >
-              {content.label}
-            </p>
 
             <h2
               id={headingId}

@@ -8,36 +8,61 @@ import type { Profile } from "@/types/portfolio";
 export const profile: Profile = {
   name: "Davin Raditya",
 
-  // Masukkan headline profesional.
+  // ==========================================
+  // PROFESSIONAL HEADLINE
+  // ==========================================
+
   headline: {
-    en: "",
-    id: "",
+    en: "I build digital experiences that turn ideas into meaningful solutions.",
+    id: "Saya mengembangkan pengalaman digital yang mengubah ide menjadi solusi bermakna.",
   },
 
-  // Masukkan deskripsi singkat.
+  // ==========================================
+  // PERSONAL INTRODUCTION
+  // ==========================================
+
   introduction: {
-    en: "",
-    id: "",
+    en: "Focused on software and full-stack web development, turning user needs into practical digital solutions through thoughtful engineering.",
+
+    id: "Berfokus pada pengembangan perangkat lunak dan web full-stack, dengan menerjemahkan kebutuhan pengguna menjadi solusi digital yang praktis melalui pendekatan teknis yang terencana.",
   },
+
+  // ==========================================
+  // PERSONAL INFORMATION
+  // ==========================================
 
   // Masukkan alamat email.
   email: "",
 
-  // location: "Indonesia",
+  // Masukkan lokasi domisili.
+  location: "Indonesia",
 
-  // Masukkan foto personal.
-    profileImage: "/images/profile/profile.webp",
+  // ==========================================
+  // PROFILE IMAGE
+  // ==========================================
+
+  profileImage: "/images/profile/profile.webp",
+
+  // ==========================================
+  // CURRICULUM VITAE
+  // ==========================================
 
   // Masukkan dokumen CV.
-  // cvUrl: "/documents/cv.pdf",
+  cvUrl: "/documents/CV_Davin Raditya.pdf",
+
+  // ==========================================
+  // SOCIAL LINKS
+  // ==========================================
 
   socialLinks: [
+    // Masukkan link GitHub.
     // {
     //   platform: "github",
     //   label: "GitHub",
     //   url: "https://github.com/username",
     // },
-    //
+
+    // Masukkan link LinkedIn.
     // {
     //   platform: "linkedin",
     //   label: "LinkedIn",

@@ -33,7 +33,6 @@ import type { Certificate } from "@/types/portfolio";
 // ==========================================
 
 type CertificationLabels = {
-  eyebrow: string;
   title: string;
   description: string;
   preview: string;
@@ -71,10 +70,6 @@ export default function CertificationsSection() {
   // ========================================
 
   const labels: CertificationLabels = {
-    eyebrow:
-      language === "id"
-        ? "06 / SERTIFIKASI"
-        : "06 / CERTIFICATIONS",
 
     title:
       language === "id"
@@ -155,10 +150,7 @@ export default function CertificationsSection() {
       <section
         id="certifications"
         aria-labelledby="certifications-title"
-        className="
-          scroll-mt-16
-          border-t border-border
-        "
+        className="scroll-mt-16"
       >
         <Container
           className="
@@ -173,17 +165,6 @@ export default function CertificationsSection() {
 
           <div className="mb-12 sm:mb-16">
 
-            <p
-              className="
-                mb-4
-                font-mono text-[10px]
-                tracking-widest
-                text-secondary uppercase
-                sm:text-xs
-              "
-            >
-              {labels.eyebrow}
-            </p>
 
             <h2
               id="certifications-title"

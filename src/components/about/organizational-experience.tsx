@@ -261,8 +261,8 @@ export default function OrganizationalExperience({
 
   const sectionLabel =
     language === "id"
-      ? "04 / PENGALAMAN ORGANISASI"
-      : "04 / ORGANIZATIONAL EXPERIENCE";
+      ? "PENGALAMAN ORGANISASI"
+      : "ORGANIZATIONAL EXPERIENCE";
 
   return (
     <div className="w-full">
@@ -291,20 +291,6 @@ export default function OrganizationalExperience({
             {sectionLabel}
           </p>
 
-          <span
-            className="
-              shrink-0 font-mono
-              text-[10px] tabular-nums
-              text-secondary
-              sm:text-xs
-            "
-          >
-            {String(panelIndex + 1).padStart(2, "0")}
-            {" / "}
-            {String(
-              ORGANIZATIONAL_PANEL_COUNT
-            ).padStart(2, "0")}
-          </span>
 
         </div>
 

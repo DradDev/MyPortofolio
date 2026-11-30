@@ -34,8 +34,8 @@ export const experienceItems: ExperienceItem[] = [
     index: "01",
 
     period: {
-      en: "February – October 2024",
-      id: "Februari – Oktober 2024",
+      en: "July –August 2024",
+      id: "Juli – Agustus 2024",
     },
 
     role: {
@@ -88,13 +88,13 @@ export const experienceItems: ExperienceItem[] = [
     index: "02",
 
     period: {
-      en: "January – August 2025",
-      id: "Januari – Agustus 2025",
+      en: "January – February 2025",
+      id: "Januari – Februari 2025",
     },
 
     role: {
-      en: "Frontend Engineer Intern",
-      id: "Magang Frontend Engineer",
+      en: "Frontend Developer Intern",
+      id: "Magang Frontend Developer",
     },
 
     company: "BPS Kabupaten Garut",
@@ -142,8 +142,8 @@ export const experienceItems: ExperienceItem[] = [
     index: "03",
 
     period: {
-      en: "January – November 2026",
-      id: "Januari – November 2026",
+      en: "January – February 2026",
+      id: "Januari – Februari 2026",
     },
 
     role: {
@@ -160,12 +160,12 @@ export const experienceItems: ExperienceItem[] = [
 
     responsibilities: {
       en: [
-        "Developed RESTful APIs using PHP and Laravel.",
+        "Developed RESTful APIs using PHP.",
         "Worked with MongoDB and Docker for development environments.",
         "Handled troubleshooting and system maintenance.",
       ],
       id: [
-        "Mengembangkan RESTful API menggunakan PHP dan Laravel.",
+        "Mengembangkan RESTful API menggunakan PHP.",
         "Menggunakan MongoDB dan Docker untuk lingkungan pengembangan.",
         "Menangani troubleshooting dan pemeliharaan sistem.",
       ],
@@ -173,9 +173,9 @@ export const experienceItems: ExperienceItem[] = [
 
     technologies: [
       "PHP",
-      "Laravel",
       "MongoDB",
       "Docker",
+      "Jira",
     ],
 
     // MASUKKAN FOTO KEGIATAN ASSISTX DI SINI.

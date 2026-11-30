@@ -1,19 +1,20 @@
 
 export type SkillIconName =
-  | "code"
-  | "layers"
-  | "braces"
-  | "network"
-  | "database"
-  | "box"
-  | "palette"
-  | "pen-tool"
-  | "users"
-  | "calendar"
-  | "chart"
-  | "clipboard"
-  | "package"
-  | "shield";
+  | "php"
+  | "python"
+  | "go"
+  | "react"
+  | "javascript"
+  | "tailwindcss"
+  | "nextjs"
+  | "laravel"
+  | "typescript"
+  | "figma"
+  | "mysql"
+  | "mongodb"
+  | "postgresql"
+  | "docker"
+  | "linux";
 
 export type SkillItem = {
   id: string;
@@ -44,8 +45,6 @@ export type CapabilityItem = {
 
 // ==========================================
 // CAPABILITIES
-//
-// Tambahkan kemampuan profesional di sini.
 // ==========================================
 
 export const capabilities: CapabilityItem[] = [
@@ -126,61 +125,93 @@ export const capabilities: CapabilityItem[] = [
 // ==========================================
 // TECHNOLOGIES & TOOLS
 //
-// Tambahkan teknologi baru di sini.
+// Urutan menentukan posisi pada marquee.
+// 8 teknologi pertama = baris pertama.
+// 7 teknologi terakhir = baris kedua.
 // ==========================================
 
 export const technologySkills: SkillItem[] = [
   {
     id: "php",
     name: "PHP",
-    icon: "code",
+    icon: "php",
   },
   {
-    id: "laravel",
-    name: "Laravel",
-    icon: "layers",
+    id: "python",
+    name: "Python",
+    icon: "python",
+  },
+  {
+    id: "golang",
+    name: "Golang",
+    icon: "go",
+  },
+  {
+    id: "react",
+    name: "React",
+    icon: "react",
   },
   {
     id: "javascript",
     name: "JavaScript",
-    icon: "braces",
+    icon: "javascript",
   },
   {
-    id: "rest-api",
-    name: "RESTful API",
-    icon: "network",
+    id: "tailwind",
+    name: "Tailwind CSS",
+    icon: "tailwindcss",
   },
   {
-    id: "mysql",
-    name: "MySQL",
-    icon: "database",
+    id: "nextjs",
+    name: "Next.js",
+    icon: "nextjs",
   },
   {
-    id: "mongodb",
-    name: "MongoDB",
-    icon: "database",
+    id: "laravel",
+    name: "Laravel",
+    icon: "laravel",
   },
   {
-    id: "docker",
-    name: "Docker",
-    icon: "box",
+    id: "typescript",
+    name: "TypeScript",
+    icon: "typescript",
   },
   {
     id: "figma",
     name: "Figma",
-    icon: "pen-tool",
+    icon: "figma",
   },
   {
-    id: "canva",
-    name: "Canva",
-    icon: "palette",
+    id: "mysql",
+    name: "MySQL",
+    icon: "mysql",
+  },
+  {
+    id: "mongodb",
+    name: "MongoDB",
+    icon: "mongodb",
+  },
+  {
+    id: "postgresql",
+    name: "PostgreSQL",
+    icon: "postgresql",
+  },
+  {
+    id: "docker",
+    name: "Docker",
+    icon: "docker",
+  },
+  {
+    id: "linux",
+    name: "Linux",
+    icon: "linux",
   },
 ];
 
 // ==========================================
 // PROFESSIONAL & OPERATIONAL SKILLS
 //
-// Data lama dipertahankan sementara.
+// Data lama tetap dipertahankan.
 // ==========================================
 
 export const operationalSkills: OperationalSkill[] = [

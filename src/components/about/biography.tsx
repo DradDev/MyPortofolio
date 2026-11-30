@@ -1,40 +1,36 @@
 
 "use client";
 
+import { useId } from "react";
+
 import { biographyContent } from "@/data/about";
 import { useLanguage } from "@/providers/language-provider";
 
 export default function Biography() {
   const { language } = useLanguage();
 
-  const paragraphs = biographyContent.paragraphs[language];
+  const headingId = useId();
+
+  const paragraphs =
+    biographyContent.paragraphs[language];
 
   return (
     <div
-      aria-labelledby="biography-title"
+      aria-labelledby={headingId}
       className="
         grid w-full gap-8
         lg:grid-cols-[0.8fr_1.2fr]
         lg:gap-16
       "
     >
+
       {/* ======================================
           BIOGRAPHY HEADING
           ====================================== */}
 
       <div>
-        <p
-          className="
-            mb-5 font-mono text-xs
-            tracking-widest text-secondary
-            uppercase
-          "
-        >
-          {biographyContent.sectionLabel[language]}
-        </p>
-
         <h2
-          id="biography-title"
+          id={headingId}
           className="
             text-4xl font-bold
             tracking-tight sm:text-5xl

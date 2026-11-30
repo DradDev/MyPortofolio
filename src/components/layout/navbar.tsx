@@ -218,7 +218,7 @@ export default function Navbar() {
             tracking-tight text-foreground
           "
         >
-          DR<span className="text-secondary">.</span>
+          DradDev<span className="text-secondary">.</span>
         </a>
 
         {/* ======================================

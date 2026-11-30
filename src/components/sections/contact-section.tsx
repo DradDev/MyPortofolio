@@ -41,10 +41,6 @@ export default function ContactSection() {
   >("idle");
 
   const content = {
-    eyebrow:
-      language === "id"
-        ? "KONTAK / HUBUNGI SAYA"
-        : "CONTACT / GET IN TOUCH",
 
     title:
       language === "id"
@@ -121,14 +117,11 @@ export default function ContactSection() {
   // ========================================
 
   return (
-    <section
+     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="
-        scroll-mt-16
-        border-t border-border
-      "
-    >
+      className="scroll-mt-16"
+      >
       <Container>
 
         {/* ==================================
@@ -155,17 +148,6 @@ export default function ContactSection() {
 
             {/* SECTION LABEL */}
 
-            <p
-              className="
-                mb-6
-                font-mono text-[10px]
-                uppercase tracking-widest
-                text-secondary
-                sm:text-xs
-              "
-            >
-              {content.eyebrow}
-            </p>
 
             {/* MAIN HEADING */}
 

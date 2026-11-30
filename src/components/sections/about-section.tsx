@@ -1,23 +1,21 @@
 
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 
 import {
   motion,
   useScroll,
   useTransform,
   useReducedMotion,
+  type MotionValue,
 } from "motion/react";
 
 import Container from "@/components/ui/container";
 
 import Biography from "@/components/about/biography";
 import Education from "@/components/about/education";
-
-import {
-  ExperiencePanel,
-} from "@/components/about/experience";
+import { ExperiencePanel } from "@/components/about/experience";
 
 import OrganizationalExperience, {
   ORGANIZATIONAL_PANEL_COUNT,
@@ -27,63 +25,112 @@ import VolunteerExperience, {
   VOLUNTEER_PANEL_COUNT,
 } from "@/components/about/volunteer-experience";
 
-import { experienceItems } from "@/data/experience";
-
 import Skills from "@/components/about/skills";
 
-// ==========================================
-// DYNAMIC PANEL CONFIGURATION
-// ==========================================
-
-// 2 — Biography & Education
-// 3 — Professional Experience
-// 2 — Organizational Experience
-// 1 — Volunteer Experience
-
-const PANEL_COUNT =
-  2 +
-  experienceItems.length +
-  ORGANIZATIONAL_PANEL_COUNT +
-  VOLUNTEER_PANEL_COUNT;
+import { experienceItems } from "@/data/experience";
+import { useLanguage } from "@/providers/language-provider";
 
 // ==========================================
-// ORGANIZATIONAL PANEL INDEXES
+// PANEL TYPE
 // ==========================================
 
-const organizationalPanels = Array.from(
-  { length: ORGANIZATIONAL_PANEL_COUNT },
-  (_, index) => index
-);
+type AboutPanel = {
+  id: string;
+  content: ReactNode;
+};
 
 // ==========================================
-// VOLUNTEER PANEL INDEXES
+// DESKTOP PANEL TRANSITION
 // ==========================================
 
-const volunteerPanels = Array.from(
-  { length: VOLUNTEER_PANEL_COUNT },
-  (_, index) => index
-);
+function DesktopPanel({
+  children,
+  index,
+  count,
+  progress,
+}: {
+  children: ReactNode;
+  index: number;
+  count: number;
+  progress: MotionValue<number>;
+}) {
+  const step = 1 / Math.max(count - 1, 1);
+
+  const center = index * step;
+
+  const range = [
+    center - step,
+    center,
+    center + step,
+  ];
+
+  // SOFT FADE
+
+  const opacity = useTransform(
+    progress,
+    range,
+    [0.78, 1, 0.78]
+  );
+
+  // SUBTLE PARALLAX
+
+  const x = useTransform(
+    progress,
+    range,
+    [18, 0, -18]
+  );
+
+  // SOFT SCALE
+
+  const scale = useTransform(
+    progress,
+    range,
+    [0.985, 1, 0.985]
+  );
+
+  return (
+    <div
+      style={{
+        width: `${100 / count}%`,
+      }}
+      className="
+        flex h-full min-h-0 shrink-0
+        flex-col overflow-x-hidden
+        overflow-y-auto py-5
+      "
+    >
+      <motion.div
+        style={{
+          opacity,
+          x,
+          scale,
+        }}
+        className="
+          my-auto w-full shrink-0
+        "
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
 
 // ==========================================
-// UNIFIED ABOUT SECTION
+// DESKTOP HORIZONTAL JOURNEY
 // ==========================================
 
-export default function AboutSection() {
+function DesktopJourney({
+  panels,
+}: {
+  panels: AboutPanel[];
+}) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  const shouldReduceMotion = useReducedMotion();
-
-  const reduceMotion = shouldReduceMotion ?? false;
-
-  const panelWidth = `${100 / PANEL_COUNT}%`;
-
-  // ========================================
-  // MAIN SCROLL CONTROLLER
-  // ========================================
+  const count = panels.length;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start start", "end end"],
+    offset: ["start 64px", "end end"],
   });
 
   const x = useTransform(
@@ -91,218 +138,167 @@ export default function AboutSection() {
     [0, 1],
     [
       "0%",
-      `-${((PANEL_COUNT - 1) / PANEL_COUNT) * 100}%`,
+      `-${((count - 1) / count) * 100}%`,
     ]
   );
+
+  return (
+    <div
+      ref={sectionRef}
+      className="hidden lg:block"
+      style={{
+        height: `${count * 100}dvh`,
+      }}
+    >
+      <div
+        className="
+          sticky top-16
+          h-[calc(100dvh-4rem)]
+          overflow-hidden
+        "
+      >
+        <motion.div
+          style={{
+            x,
+            width: `${count * 100}%`,
+          }}
+          className="
+            flex h-full
+            will-change-transform
+          "
+        >
+          {panels.map((panel, index) => (
+            <DesktopPanel
+              key={panel.id}
+              index={index}
+              count={count}
+              progress={scrollYProgress}
+            >
+              {panel.content}
+            </DesktopPanel>
+          ))}
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// UNIFIED ABOUT SECTION
+// ==========================================
+
+export default function AboutSection() {
+  const { language } = useLanguage();
+
+  const reduceMotion =
+    useReducedMotion() ?? false;
+
+  // ========================================
+  // PANEL CONFIGURATION
+  //
+  // 1 Biography
+  // 1 Education
+  // 3 Professional Experience
+  // 2 Organizational Experience
+  // 1 Volunteer Experience
+  //
+  // TOTAL: 8 PANELS
+  // ========================================
+
+  const panels: AboutPanel[] = [
+    {
+      id: "biography",
+      content: (
+        <Container className="py-16 lg:py-0">
+          <Biography />
+        </Container>
+      ),
+    },
+
+    {
+      id: "education",
+      content: <Education />,
+    },
+
+    // PROFESSIONAL EXPERIENCE
+
+    ...experienceItems.map((item) => ({
+      id: item.id,
+
+      content: (
+        <ExperiencePanel item={item} />
+      ),
+    })),
+
+    // ORGANIZATIONAL EXPERIENCE
+
+    ...Array.from(
+      { length: ORGANIZATIONAL_PANEL_COUNT },
+      (_, index) => ({
+        id: `organization-${index}`,
+
+        content: (
+          <OrganizationalExperience
+            panelIndex={index}
+          />
+        ),
+      })
+    ),
+
+    // VOLUNTEER EXPERIENCE
+
+    ...Array.from(
+      { length: VOLUNTEER_PANEL_COUNT },
+      (_, index) => ({
+        id: `volunteer-${index}`,
+
+        content: (
+          <VolunteerExperience
+            panelIndex={index}
+          />
+        ),
+      })
+    ),
+  ];
 
   return (
     <>
       <section
         id="about"
-        aria-label="About and experience journey"
+        aria-label={
+          language === "id"
+            ? "Tentang saya dan pengalaman"
+            : "About and experience journey"
+        }
         className="scroll-mt-16"
       >
 
-        {/* ======================================
-            REDUCED MOTION FALLBACK
+        {/* ==================================
+            REDUCED MOTION
             NORMAL VERTICAL LAYOUT
-            ====================================== */}
+            ================================== */}
 
         {reduceMotion ? (
-
           <div className="space-y-20 py-20">
-
-            {/* BIOGRAPHY */}
-
-            <Container>
-              <Biography />
-            </Container>
-
-            {/* EDUCATION */}
-
-            <Education />
-
-            {/* PROFESSIONAL EXPERIENCE */}
-
-            {experienceItems.map((item, index) => (
-              <ExperiencePanel
-                key={item.id}
-                item={item}
-                position={index}
-                total={experienceItems.length}
-              />
+            {panels.map((panel) => (
+              <div key={panel.id}>
+                {panel.content}
+              </div>
             ))}
-
-            {/* ORGANIZATIONAL EXPERIENCE */}
-
-            {organizationalPanels.map((panelIndex) => (
-              <OrganizationalExperience
-                key={`organization-${panelIndex}`}
-                panelIndex={panelIndex}
-              />
-            ))}
-
-            {/* VOLUNTEER EXPERIENCE */}
-
-            {volunteerPanels.map((panelIndex) => (
-              <VolunteerExperience
-                key={`volunteer-${panelIndex}`}
-                panelIndex={panelIndex}
-              />
-            ))}
-
           </div>
-
         ) : (
-
           <>
 
             {/* ==================================
                 DESKTOP
-                VERTICAL SCROLL
-                TO HORIZONTAL MOVEMENT
+                HORIZONTAL SCROLL
                 ================================== */}
 
-            <div
-              ref={sectionRef}
-              className="hidden lg:block"
-              style={{
-                height: `${PANEL_COUNT * 100}dvh`,
-              }}
-            >
-              <div
-                className="
-                  sticky top-16
-                  h-[calc(100dvh-4rem)]
-                  overflow-hidden
-                "
-              >
-                <motion.div
-                  style={{
-                    x,
-                    width: `${PANEL_COUNT * 100}%`,
-                  }}
-                  className="
-                    flex h-full
-                    will-change-transform
-                  "
-                >
-
-                  {/* ==================================
-                      PANEL 01 — BIOGRAPHY
-                      ================================== */}
-
-                  <div
-                    style={{ width: panelWidth }}
-                    className="
-                      flex h-full shrink-0
-                      items-center
-                      border-r border-border
-                    "
-                  >
-                    <Container className="w-full">
-                      <Biography />
-                    </Container>
-                  </div>
-
-                  {/* ==================================
-                      PANEL 02 — EDUCATION
-                      ================================== */}
-
-                  <div
-                    style={{ width: panelWidth }}
-                    className="
-                      flex h-full shrink-0
-                      items-center
-                      border-r border-border
-                    "
-                  >
-                    <Education />
-                  </div>
-
-                  {/* ==================================
-                      PROFESSIONAL EXPERIENCE
-                      ONE EXPERIENCE PER PANEL
-                      ================================== */}
-
-                  {experienceItems.map((item, index) => (
-                    <div
-                      key={item.id}
-                      style={{ width: panelWidth }}
-                      className="
-                        flex h-full shrink-0
-                        items-center
-                        border-r border-border
-                      "
-                    >
-                      <ExperiencePanel
-                        item={item}
-                        position={index}
-                        total={experienceItems.length}
-                      />
-                    </div>
-                  ))}
-
-                  {/* ==================================
-                      ORGANIZATIONAL EXPERIENCE
-                      TWO EXPERIENCES PER PANEL
-                      ================================== */}
-
-                  {organizationalPanels.map((panelIndex) => (
-                    <div
-                      key={`organization-${panelIndex}`}
-                      style={{ width: panelWidth }}
-                      className="
-                        flex h-full min-h-0 shrink-0
-                        flex-col overflow-y-auto
-                        border-r border-border
-                        py-5
-                      "
-                    >
-                      <div className="my-auto w-full shrink-0">
-                        <OrganizationalExperience
-                          panelIndex={panelIndex}
-                        />
-                      </div>
-                    </div>
-                  ))}
-
-                  {/* ==================================
-                      VOLUNTEER EXPERIENCE
-                      THREE EXPERIENCES PER PANEL
-                      ================================== */}
-
-                  {volunteerPanels.map((panelIndex) => (
-                    <div
-                      key={`volunteer-${panelIndex}`}
-                      style={{ width: panelWidth }}
-                      className={`
-                        flex h-full min-h-0 shrink-0
-                        flex-col overflow-y-auto
-                        py-5
-                        ${
-                          panelIndex <
-                          VOLUNTEER_PANEL_COUNT - 1
-                            ? "border-r border-border"
-                            : ""
-                        }
-                      `}
-                    >
-                      <div className="my-auto w-full shrink-0">
-                        <VolunteerExperience
-                          panelIndex={panelIndex}
-                        />
-                      </div>
-                    </div>
-                  ))}
-
-                </motion.div>
-              </div>
-            </div>
+            <DesktopJourney panels={panels} />
 
             {/* ==================================
-                MOBILE — TOUCH SWIPE
-                NO VISIBLE SCROLLBAR
+                MOBILE
+                NATIVE HORIZONTAL SWIPE
                 ================================== */}
 
             <div
@@ -314,107 +310,30 @@ export default function AboutSection() {
                 lg:hidden
               "
             >
-
-              {/* BIOGRAPHY */}
-
-              <div
-                className="
-                  flex min-h-[calc(100dvh-4rem)]
-                  w-screen shrink-0 snap-start
-                  items-center border-r border-border
-                "
-              >
-                <Container className="py-16">
-                  <Biography />
-                </Container>
-              </div>
-
-              {/* EDUCATION */}
-
-              <div
-                className="
-                  flex min-h-[calc(100dvh-4rem)]
-                  w-screen shrink-0 snap-start
-                  items-center border-r border-border
-                "
-              >
-                <Education />
-              </div>
-
-              {/* PROFESSIONAL EXPERIENCE */}
-
-              {experienceItems.map((item, index) => (
+              {panels.map((panel) => (
                 <div
-                  key={item.id}
+                  key={panel.id}
                   className="
                     flex min-h-[calc(100dvh-4rem)]
-                    w-screen shrink-0 snap-start
-                    items-center
-                    border-r border-border
+                    w-screen shrink-0
+                    snap-start items-center
                   "
                 >
-                  <ExperiencePanel
-                    item={item}
-                    position={index}
-                    total={experienceItems.length}
-                  />
+                  {panel.content}
                 </div>
               ))}
-
-              {/* ORGANIZATIONAL EXPERIENCE */}
-
-              {organizationalPanels.map((panelIndex) => (
-                <div
-                  key={`organization-${panelIndex}`}
-                  className="
-                    flex min-h-[calc(100dvh-4rem)]
-                    w-screen shrink-0 snap-start
-                    items-center
-                    border-r border-border
-                  "
-                >
-                  <OrganizationalExperience
-                    panelIndex={panelIndex}
-                  />
-                </div>
-              ))}
-
-              {/* VOLUNTEER EXPERIENCE */}
-
-              {volunteerPanels.map((panelIndex) => (
-                <div
-                  key={`volunteer-${panelIndex}`}
-                  className={`
-                    flex min-h-[calc(100dvh-4rem)]
-                    w-screen shrink-0 snap-start
-                    items-center
-                    ${
-                      panelIndex <
-                      VOLUNTEER_PANEL_COUNT - 1
-                        ? "border-r border-border"
-                        : ""
-                    }
-                  `}
-                >
-                  <VolunteerExperience
-                    panelIndex={panelIndex}
-                  />
-                </div>
-              ))}
-
             </div>
 
           </>
         )}
-
       </section>
 
       {/* ======================================
-          SKILLS — NORMAL VERTICAL SCROLL
+          SKILLS
+          NORMAL VERTICAL SCROLL
           ====================================== */}
 
       <Skills />
-
     </>
   );
 }
